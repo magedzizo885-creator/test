@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Grammar Test A1-A2</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #111827, #263c63);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #172033;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 720px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px #0005;
+}
+
+h1 {
+    text-align: center;
+    color: #243b63;
+    margin-top: 0;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+}
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: bold;
+    margin: 25px 0 12px;
+}
+
+.progress {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #456de0;
+    transition: .3s;
+}
+
+.section {
+    margin-top: 25px;
+    color: #456de0;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.question {
+    font-size: 21px;
+    line-height: 1.7;
+    margin: 15px 0 20px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #dce2ed;
+    border-radius: 12px;
+    font-size: 18px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #456de0;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#checkBtn, #nextBtn {
+    width: 100%;
+    margin-top: 18px;
+    background: #456de0;
+    color: white;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+#nextBtn {
+    display: none;
+}
+
+.feedback {
+    display: none;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 12px;
+    line-height: 1.6;
+}
+
+.hint {
+    color: #777;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+#result {
+    display: none;
+    text-align: center;
+}
+
+.final-score {
+    font-size: 55px;
+    color: #456de0;
+    font-weight: bold;
+    margin: 20px;
+}
+
+.review {
+    text-align: left;
+    margin-top: 25px;
+    padding: 15px;
+    background: #f3f5f9;
+    border-radius: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.review p {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="quiz">
+        <h1>🇩🇪 German Grammar Test</h1>
+        <p class="subtitle">Complete A1 – A2 Worksheet</p>
+
+        <div class="top-info">
+            <span id="number">Question 1 / 67</span>
+            <span id="score">Score: 0</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+
+        <div class="section" id="section"></div>
+        <div class="question" id="question"></div>
+
+        <input id="answer" type="text"
+            placeholder="Type your answer here..."
+            autocomplete="off">
+
+        <p class="hint">Type only the missing word. Capital letters are not important.</p>
+
+        <button id="checkBtn" onclick="checkAnswer()">Check Answer ✓</button>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+
+    <div id="result">
+        <h1>🏆 Test Completed!</h1>
+        <p>Your final score:</p>
+        <div class="final-score" id="finalScore"></div>
+        <p id="message"></p>
+
+        <div class="review" id="review"></div>
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+
+/* COMPARISONS */
+
+["Comparisons","Wir essen Nudeln ____ als Kartoffeln. (gern)","lieber","Lieber is the comparative form of gern."],
+["Comparisons","Der grüne Pullover ist am ____. (groß)","größten","Am größten is the superlative form of groß."],
+["Comparisons","Der blaue Stift ist ____ als der rote Stift. (gut)","besser","Besser is the comparative form of gut."],
+["Comparisons","Die schwarzen Schuhe sind am ____. (teuer)","teuersten","Am teuersten is the superlative form of teuer."],
+["Comparisons","Der Laptop kostet ____ als der Computer. (viel)","mehr","Mehr is the comparative form of viel."],
+["Comparisons","Deine Haare sind ____ als meine Haare. (dunkel)","dunkler","Dunkler is the comparative form of dunkel."],
+["Comparisons","Die Orangen hier sind am ____. (billig)","billigsten","Am billigsten is the superlative form of billig."],
+["Comparisons","Max ist ____ als Jens. (alt)","älter","Älter is the comparative form of alt."],
+["Comparisons","Hannes mag Julia ____ als Karin. (gern)","lieber","Lieber is the comparative form of gern."],
+["Comparisons","Das Brot kostet genauso ____ wie der Kuchen. (viel)","viel","Use genauso viel wie."],
+["Comparisons","Zu Hause ist es am ____. (schön)","schönsten","Am schönsten is the superlative form of schön."],
+
+/* WEIL ODER DENN */
+
+["Weil oder denn","Die Straßen sind nass, ____ es hat geregnet.","denn","Denn connects two main clauses."],
+["Weil oder denn","Wir sind müde, ____ es spät ist.","weil","After weil, the verb goes to the end."],
+["Weil oder denn","Julia muss im Bett bleiben, ____ sie ist krank.","denn","Denn is followed by normal word order."],
+["Weil oder denn","Karin kann nicht mitkommen, ____ sie muss arbeiten.","denn","Denn is followed by normal word order."],
+["Weil oder denn","Ich gehe ins Schwimmbad, ____ es heiß ist.","weil","After weil, the verb goes to the end."],
+
+/* IMPERATIVE */
+
+["Imperative","____ Sie links! (gehen)","Gehen","Formal imperative: infinitive + Sie."],
+["Imperative","____ die U-Bahn Linie 3! (ihr, nehmen)","Nehmt","The ihr imperative is nehmt."],
+["Imperative","____ bitte Brot! (du, kaufen)","Kauf","The du imperative is kauf."],
+["Imperative","____ die Hausaufgabe! (du, machen)","Mach","The du imperative is mach."],
+["Imperative","____ mit dem Hund spazieren. (ihr, gehen)","Geht","The ihr imperative is geht."],
+["Imperative","____ Sie am Hauptbahnhof aus! (aussteigen)","Steigen","Formal imperative: Steigen Sie ... aus!"],
+["Imperative","____ euch die Hände! (ihr, waschen)","Wascht","The ihr imperative is wascht."],
+["Imperative","____ Sie den Lehrer! (fragen)","Fragen","Formal imperative: Fragen Sie!"],
+["Imperative","____ deine Mutter an! (du, anrufen)","Ruf","The du imperative is Ruf ... an!"],
+["Imperative","____ mir bitte die Butter! (du, geben)","Gib","The du imperative of geben is gib."],
+
+/* DATIVE PRONOUNS */
+
+["Dative Pronouns","Wie gefällt ____ Wien? (du)","dir","The dative pronoun for du is dir."],
+["Dative Pronouns","Mein Bruder hilft ____ immer. (ich)","mir","Helfen takes the dative."],
+["Dative Pronouns","Ich schicke ____ die Adresse. (Sie, formal)","Ihnen","The formal dative pronoun is Ihnen."],
+["Dative Pronouns","Mittwoch passt ____ gut. (wir)","uns","The dative pronoun for wir is uns."],
+["Dative Pronouns","Der Rock gefällt ____ nicht. (sie, singular)","ihr","The dative pronoun for sie is ihr."],
+["Dative Pronouns","Markus geht mit ____ spazieren. (der Hund)","ihm","The dative pronoun for der Hund is ihm."],
+["Dative Pronouns","Wartet, ich helfe ____! (ihr)","euch","The dative pronoun for ihr is euch."],
+["Dative Pronouns","Der Pullover passt ____. (das Kind)","ihm","The dative pronoun for das Kind is ihm."],
+["Dative Pronouns","Frau Meier, wie geht es ____? (Sie, formal)","Ihnen","The formal dative pronoun is Ihnen."],
+
+/* ACCUSATIVE PRONOUNS */
+
+["Accusative Pronouns","Das Auto ist schön. Ich kaufe ____.","es","Das Auto is neuter: es."],
+["Accusative Pronouns","Der Saft schmeckt gut. Ich trinke ____ gern.","ihn","Der Saft is masculine: ihn."],
+["Accusative Pronouns","Meine Freundin hat Geburtstag. Ich rufe ____ an.","sie","Meine Freundin is feminine: sie."],
+["Accusative Pronouns","Morgen habe ich frei. Ich freue ____ schon.","mich","The accusative pronoun for ich is mich."],
+["Accusative Pronouns","Unsere Eltern wohnen in Hamburg. Meine Schwester und ich besuchen ____ oft.","sie","Unsere Eltern is plural: sie."],
+["Accusative Pronouns","Maja und Jens, es ist schön ____ zu sehen.","euch","The accusative pronoun for ihr is euch."],
+["Accusative Pronouns","Ich liebe ____!","dich","The accusative pronoun for du is dich."],
+["Accusative Pronouns","Julia und ich, wir treffen ____ morgen.","uns","The accusative pronoun for wir is uns."],
+["Accusative Pronouns","Wo sind Klara und Mario? Hast du ____ gesehen?","sie","Klara und Mario is plural: sie."],
+["Accusative Pronouns","Das Hotel war gut. Ich kann ____ empfehlen!","es","Das Hotel is neuter: es."],
+
+/* POSSESSIVE ARTICLES */
+
+["Possessive Articles","____ Nachbarn haben zwei Kinder. (ich)","Meine","Meine is used with plural nominative."],
+["Possessive Articles","Jens geht gern mit ____ Hund spazieren. (Jens)","seinem","Mit takes the dative."],
+["Possessive Articles","Rufst du ____ Mutter an? (du)","deine","Mutter is feminine accusative."],
+["Possessive Articles","Von ____ Freund hat Julia das Klavier spielen gelernt. (Julia)","ihrem","Von takes the dative."],
+["Possessive Articles","Wie geht es ____ Großmutter? (ihr)","eurer","Großmutter is feminine dative."],
+["Possessive Articles","____ Katze ist schwarz und weiß. (wir)","Unsere","Katze is feminine nominative."],
+["Possessive Articles","Das Mädchen bringt ____ Puppe in die Schule mit. (das Mädchen)","seine","Puppe is feminine."],
+["Possessive Articles","Die Kinder fahren mit ____ Fahrrädern. (die Kinder)","ihren","Mit takes the dative."],
+["Possessive Articles","____ Mutter kocht gut. (du)","Deine","Mutter is feminine nominative."],
+["Possessive Articles","Frau Meier, besuchen Sie ____ Bruder oft? (Sie)","Ihren","Bruder is masculine accusative."],
+
+/* ADJECTIVE ENDINGS */
+
+["Adjective Endings","Max möchte einen ____ Sessel. (gemütlich)","gemütlichen","Masculine accusative: -en."],
+["Adjective Endings","Julia trifft sich mit der ____ Freundin. (neu)","neuen","Feminine dative: -en."],
+["Adjective Endings","Ein ____ Handy braucht wenig Strom. (modern)","modernes","Neuter nominative: -es."],
+["Adjective Endings","Magst du die ____ Filme? (alt)","alten","Plural accusative: -en."],
+["Adjective Endings","Die ____ Mode ist sehr interessant. (aktuell)","aktuelle","Feminine nominative: -e."],
+["Adjective Endings","Karla kauft ein ____ Brot. (lecker)","leckeres","Neuter accusative: -es."],
+["Adjective Endings","Mit einem ____ Frühstück beginnt der Tag viel besser. (gesund)","gesunden","Neuter dative: -en."],
+["Adjective Endings","Die ____ Möbel gefallen den Leuten. (antik)","antiken","Plural nominative: -en."],
+["Adjective Endings","Bei dem ____ Wind bleibe ich im Zimmer. (kalt)","kalten","Masculine dative: -en."],
+["Adjective Endings","An einem ____ Tisch haben viele Gäste Platz. (groß)","großen","Masculine dative: -en."],
+["Adjective Endings","Viele Leute gehen in die Oper, weil sie die ____ Musik hören wollen. (schön)","schöne","Feminine accusative: -e."],
+["Adjective Endings","Frau Meier, Sie müssen den ____ Pass mitbringen, wenn Sie den ____ Pass bekommen. (alt / neu)","alten / neuen","Both are masculine accusative: alten and neuen."]
+
+];
+
+let current = 0;
+let score = 0;
+let completed = false;
+let results = [];
+
+const answerInput = document.getElementById("answer");
+
+function showQuestion() {
+    completed = false;
+
+    const q = questions[current];
+
+    document.getElementById("number").textContent =
+        `Question ${current + 1} / ${questions.length}`;
+
+    document.getElementById("score").textContent =
+        `Score: ${score}`;
+
+    document.getElementById("bar").style.width =
+        (current / questions.length * 100) + "%";
+
+    document.getElementById("section").textContent = q[0];
+    document.getElementById("question").textContent = q[1];
+
+    answerInput.value = "";
+    answerInput.disabled = false;
+    answerInput.focus();
+
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("checkBtn").style.display = "block";
+    document.getElementById("nextBtn").style.display = "none";
+}
+
+function normalize(value) {
+    return value.trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .replace(/[.!?]+$/, "");
+}
+
+function checkAnswer() {
+    if (completed) return;
+
+    const userAnswer = normalize(answerInput.value);
+    const correctAnswer = normalize(questions[current][2]);
+
+    if (!userAnswer) {
+        alert("Please type an answer first!");
+        return;
+    }
+
+    completed = true;
+
+    const correct = userAnswer === correctAnswer;
+
+    if (correct) score++;
+
+    results.push({
+        question: questions[current][1],
+        user: answerInput.value,
+        correct: questions[current][2],
+        isCorrect: correct
+    });
+
+    const feedback = document.getElementById("feedback");
+
+    if (correct) {
+        feedback.style.background = "#d1fae5";
+        feedback.style.color = "#065f46";
+        feedback.innerHTML =
+            "✅ <b>Correct!</b><br>" + questions[current][3];
+    } else {
+        feedback.style.background = "#fee2e2";
+        feedback.style.color = "#991b1b";
+        feedback.innerHTML =
+            "❌ <b>Incorrect!</b><br>Correct answer: <b>" +
+            questions[current][2] + "</b><br>" +
+            questions[current][3];
+    }
+
+    feedback.style.display = "block";
+    answerInput.disabled = true;
+
+    document.getElementById("checkBtn").style.display = "none";
+    document.getElementById("nextBtn").style.display = "block";
+    document.getElementById("score").textContent = "Score: " + score;
+
+    if (current === questions.length - 1) {
+        document.getElementById("nextBtn").textContent =
+            "Finish Test 🏆";
+    }
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        document.getElementById("nextBtn").textContent =
+            "Next Question →";
+        showQuestion();
+    } else {
+        showResults();
+    }
+}
+
+function showResults() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    const percentage = Math.round(score / questions.length * 100);
+
+    document.getElementById("finalScore").textContent =
+        score + " / " + questions.length;
+
+    let message;
+
+    if (percentage >= 90) {
+        message = "🏆 Excellent! Amazing German!";
+    } else if (percentage >= 75) {
+        message = "👏 Very good! Keep practicing!";
+    } else if (percentage >= 50) {
+        message = "👍 Good job! You are improving!";
+    } else {
+        message = "📚 Keep studying!";
+    }
+
+    document.getElementById("message").textContent =
+        message + " Your result is " + percentage + "%.";
+
+    let reviewHTML = "<h3>📋 Your Answers</h3>";
+
+    results.forEach((item, index) => {
+        reviewHTML += `
+            <p>
+                <b>${index + 1}. ${item.question}</b><br>
+                Your answer: ${item.user}<br>
+                Correct answer: ${item.correct}<br>
+                ${item.isCorrect ? "✅ Correct" : "❌ Incorrect"}
+            </p>
+        `;
+    });
+
+    document.getElementById("review").innerHTML = reviewHTML;
+}
+
+answerInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        if (completed) {
+            nextQuestion();
+        } else {
+            checkAnswer();
+        }
+    }
+});
+
+showQuestion();
+
+</script>
+</body>
+</html>
